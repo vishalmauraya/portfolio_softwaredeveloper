@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-tight: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #fbfbfa;
+  --color-surface: #ffffff;
+  --color-ink: #141414;
+  --color-ink-soft: #2f3437;
+  --color-muted: #787774;
+  --color-line: #eaeaea;
+  --color-night: #0e0e0e;
+  --color-accent: #d94f1e;
+  --color-accent-wash: #f6ece6;
+  --color-slate-wash: #f0f1f3;
+  --color-sage-wash: #ebf2ee;
+  --color-sage-ink: #2f4636;
+  --color-amber-wash: #fbf0dc;
+  --color-sky-wash: #edf3f8;
+  --color-sky-ink: #2b4c73;
+  --color-rose-wash: #fbe9ee;
+  --color-rose-ink: #b8456a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 18%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+.font-tight {
+  font-family: var(--font-tight);
+}
+
+@property --finish {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c2c2e;
+}
+
+.device-frame {
+  background: linear-gradient(
+    145deg,
+    var(--finish) 0%,
+    var(--finish) 38%,
+    var(--finish) 62%,
+    var(--finish) 100%
+  );
+  transition: --finish 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .device-frame {
+    background: linear-gradient(
+      145deg,
+      color-mix(in oklab, var(--finish) 55%, white) 0%,
+      var(--finish) 38%,
+      color-mix(in oklab, var(--finish) 70%, black) 62%,
+      color-mix(in oklab, var(--finish) 75%, white) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .device-frame {
+    transition: none;
+  }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.animate-live-dot {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    color: #141414 !important;
+    padding: 2rem !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
