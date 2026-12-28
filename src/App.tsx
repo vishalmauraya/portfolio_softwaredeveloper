@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import { Header } from './components/Header'
@@ -48,6 +49,7 @@ export default function App() {
         </main>
         <Footer onOpenResume={() => setResumeOpen(true)} />
         <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+        <Analytics />
       </div>
     </MotionConfig>
   )
